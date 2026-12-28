@@ -47,7 +47,7 @@ Each lesson or passage is one section, in the order it should appear.
 | `pairs` | Example sentences | `p`, a list of `[Urdu, English]` |
 | `grid` | A table | `r`, a list of rows, and `dir`, `ltr` or `rtl` |
 | `vocab` | A word list | `v`, a list of positions in the book's `vocab` |
-| `items` | An exercise | `k`, `u` for Urdu or `e` for English; `s` the first number; `x` the sentences; `a` the answers |
+| `items` | An exercise | `k`, `u` for Urdu or `e` for English; `s` the first number; `x` the sentences; `a` the answers, one for each sentence (leave it out if there are none) |
 | `read` | A paragraph of a passage | `x` Urdu, `e` English |
 | `say` | A line of a dialogue | `w` who speaks, `x` Urdu, `e` English |
 | `verse` | A poem | `r`, a list of lines, each a list of half-lines |
@@ -65,7 +65,7 @@ Answers in `items`, the English in `read`, and `ed` blocks are always shown as a
 { "ur": "کتاب", "en": "book", "ty": "f", "s": "1", "tier": 1, "note": "" }
 ```
 
-`ty` is `m`, `f`, `m/f`, `adj`, `adv`, `v`, `prep`, `conj`, `ques`, `imp` or `pron`. `s` is the section the word belongs to. `tier` is 1 for essential, 2 for recommended and 3 for no need to memorise. `note` gives the usual spelling when the book prints another one.
+`ty` is `m`, `f`, `m/f`, `adj`, `adv`, `v`, `prep`, `conj`, `ques`, `imp` or `pron`. `s` is the section the word belongs to. `tier` is 1 for essential, 2 for recommended and 3 for no need to memorise. `note` gives the usual spelling when the book prints another one, and `usual` gives the type (such as `f`) that dictionaries give when the book lists another. Both are optional.
 
 ## Word meanings
 

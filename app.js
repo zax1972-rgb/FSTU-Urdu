@@ -139,6 +139,8 @@ const label = s => s.part === 'lessons' ? 'Lesson ' + s.n : s.part === 'practice
 const secName = s => s.part === 'practice' ? (s.en || s.title) : s.title;
 const TYPE = { m: 'masculine noun', f: 'feminine noun', 'm/f': 'masculine or feminine noun', adj: 'adjective', adv: 'adverb', v: 'verb', prep: 'preposition', conj: 'joining word', ques: 'question word', imp: 'command', pron: 'pronoun', pro: 'pronoun' };
 const SHORT = { m: 'masculine', f: 'feminine', 'm/f': 'masculine or feminine', adj: 'adjective', adv: 'adverb', v: 'verb', prep: 'preposition', conj: 'joining word', ques: 'question word', imp: 'command', pron: 'pronoun' };
+// What dictionaries usually give, where the book's word list has another spelling or gender
+const usual = (v, f = ur) => [v?.note ? `Usual spelling: <span class="ur" lang="ur" dir="rtl">${f(v.note)}</span>` : '', v?.usual ? `Dictionaries usually give this as a ${TYPE[v.usual]}.` : ''].filter(Boolean).map(x => `<span class="sp">${x}</span>`).join('');
 const TIER = { 1: 'Essential', 2: 'Recommended', 3: 'No need to memorise' };
 const vkey = v => v.ur + '|' + v.s;
 
@@ -295,14 +297,15 @@ const BLOCK = {
   verse: b => `<div class="verse">${b.r.map(r => `<div dir="rtl">${r.map(c => urP(c)).join('')}</div>`).join('')}</div>`,
 };
 function vocabPanel(vs) {
-  const row = v => `<li class="vw"><div class="m">${rich(v.en)}<small>${[SHORT[v.ty], v.syn ? `respectful: <span class="ur" lang="ur" dir="rtl">${ur(v.syn)}</span>` : ''].filter(Boolean).join(', ')}</small></div>${urP(v.ur, 'div')}${sayB('Listen to ' + v.en)}${v.note ? `<span class="sp">Usual spelling: <span class="ur" lang="ur" dir="rtl">${ur(v.note)}</span></span>` : ''}</li>`;
+  const row = v => `<li class="vw"><div class="m">${rich(v.en)}<small>${[SHORT[v.ty], v.syn ? `respectful: <span class="ur" lang="ur" dir="rtl">${ur(v.syn)}</span>` : ''].filter(Boolean).join(', ')}</small></div>${urP(v.ur, 'div')}${sayB('Listen to ' + v.en)}${usual(v)}</li>`;
   return `<div class="voc">${[1, 2, 3].map(t => { const l = vs.filter(v => v.tier === t); return l.length ? `<h4>${nq('t' + t)}${TIER[t]}</h4><ul class="vl t${t}">${l.map(row).join('')}</ul>` : ''; }).join('')}</div>`;
 }
 function items(b, i, s) {
   const u = b.k === 'u', ans = (b.a || []).some(Boolean), what = u ? 'English' : 'Urdu';
   const li = (x, j) => {
     const a = b.a?.[j], id = `i${i}-${j}`, n = b.s + j, uA = a && !/[A-Za-z]/.test(a);
-    const btn = a ? `<button class="rv" data-act="rv" data-w="${what}" aria-expanded="false" aria-label="Show ${what} for sentence ${n}">Show ${what}</button>` : u ? '' : `<button class="rv" data-act="help" data-t="${esc(plain(x))}">Word help</button>`;
+    const show = a ? `<button class="rv" data-act="rv" data-w="${what}" aria-expanded="false" aria-label="Show ${what} for sentence ${n}">Show ${what}</button>` : '';
+    const btn = u ? show : `<div class="bs"><button class="hp" data-act="help" data-t="${esc(plain(x))}" aria-expanded="false" aria-label="Word help for sentence ${n}">Word help</button>${show}</div>`;
     const fx = slips(b.fx?.[j]), out = a ? `<div class="av" hidden>${uA ? urP(a) + sayB(`Listen to the Urdu for sentence ${n}`) : `<p>${rich(a)}</p>${fx ? `<p class="mis">${fx}</p>` : ''}`}</div>` : fx ? `<p class="av mis">${fx}</p>` : '';
     if (!x) return `<li class="it blank" id="${id}">Number ${n} is blank in the book.</li>`;
     return u ? `<li class="it u" id="${id}"><button class="n" data-act="wbw" aria-label="Sentence ${n}, word by word"><svg aria-hidden="true"><use href="#nq"/></svg><span class="ur">${urNum(n)}</span></button>${urP(x, 'div', 'q')}${sayB(`Listen to sentence ${n}`, 's')}${btn}${out}</li>`
@@ -377,7 +380,7 @@ function wordCard(w) {
   pop.innerHTML = `<div class="r1"><button class="ib" data-act="pop-x" aria-label="Close">${ic('close')}</button><div class="ur big" lang="ur" dir="rtl">${esc(t)}</div></div>
    <p class="g">${mean ? esc(mean) : 'No meaning listed for this word'}</p>
    <p class="t">${[TYPE[ty] || (ty === 'n' ? 'noun' : ''), vv ? `in the word list for <a href="${secHash(vv.s)}">${esc(label(X.by[vv.s] || { title: '' }))}</a>` : ''].filter(Boolean).join(', ')}</p>
-   ${vv && mean !== vv.en && base(vv.ur) === k ? `<p class="t">Book’s meaning: ${esc(vv.en)}</p>` : ''}
+   ${vv && mean !== vv.en && base(vv.ur) === k ? `<p class="t">Book’s meaning: ${esc(vv.en)}</p>` : ''}${usual(v.find(x => x.note || x.usual), esc)}
    <div class="acts"><button class="btn small" data-act="say" data-say="${esc(t)}">${ic('say')}Listen</button>${mean ? `<button class="btn small" data-act="keep" data-k="${esc(k)}" aria-pressed="${sv}">${ic('star', sv ? 'fill' : '')}<span>${sv ? 'Saved' : 'Save word'}</span></button>` : ''}${inSent ? `<button class="btn small" data-act="wbw-p">Whole sentence</button>` : ''}</div>`;
   pop.hidden = false; w.classList.add('on'); popFor = w;
   const host = w.closest('dialog') || document.body; if (pop.parentNode !== host) host.append(pop);
@@ -475,7 +478,7 @@ function words(b) {
 }
 function drawWords() {
   const q = norm(F.q).trim(), l = B.vocab.filter(v => (!F.s || v.s === F.s) && F.tier[v.tier] && (!q || norm(v.en).includes(q) || norm(v.ur).includes(q)));
-  $('#vres').innerHTML = `<p class="note" style="margin-bottom:10px" aria-live="polite">${plural(l.length, 'word')}</p>${l.length ? `<div class="voc"><ul class="vl">${l.slice(0, F.n).map(v => `<li class="vw"><div class="m">${rich(v.en)}<small>${esc([SHORT[v.ty], F.s ? TIER[v.tier].toLowerCase() : label(X.by[v.s]).toLowerCase()].filter(Boolean).join(', '))}</small></div>${urP(v.ur, 'div')}${sayB('Listen to ' + v.en)}${v.note ? `<span class="sp">Usual spelling: <span class="ur" lang="ur" dir="rtl">${ur(v.note)}</span></span>` : ''}</li>`).join('')}</ul></div>` : ''}${l.length > F.n ? `<p style="margin-top:14px"><button class="btn quiet" data-act="more-words">Show more words</button></p>` : ''}`;
+  $('#vres').innerHTML = `<p class="note" style="margin-bottom:10px" aria-live="polite">${plural(l.length, 'word')}</p>${l.length ? `<div class="voc"><ul class="vl">${l.slice(0, F.n).map(v => `<li class="vw"><div class="m">${rich(v.en)}<small>${esc([SHORT[v.ty], F.s ? TIER[v.tier].toLowerCase() : label(X.by[v.s]).toLowerCase()].filter(Boolean).join(', '))}</small></div>${urP(v.ur, 'div')}${sayB('Listen to ' + v.en)}${usual(v)}</li>`).join('')}</ul></div>` : ''}${l.length > F.n ? `<p style="margin-top:14px"><button class="btn quiet" data-act="more-words">Show more words</button></p>` : ''}`;
 }
 
 /* ---------- flashcards ---------- */
@@ -514,7 +517,7 @@ function drawCard() {
   }
   const u = `<span class="ur" lang="ur" dir="rtl">${esc(v.ur)}</span>`, e = `<span class="big-en">${esc(v.en)}</span>`, front = C.dir === 'ur' ? u : e, done = run.total - new Set(run.q).size;
   show(`<div class="row" style="justify-content:space-between"><p>${done} of ${run.total} done</p><button class="btn small quiet" data-act="cback">Stop</button></div><div class="bar" aria-hidden="true" style="margin-top:8px">${done ? `<i class="y" style="flex:${done}"></i>` : ''}${run.total > done ? `<i style="flex:${run.total - done}"></i>` : ''}</div>
-   ${run.flip ? `<div class="card">${u}${e}<span class="hint">${esc(SHORT[v.ty] || '')}</span></div><div class="two"><button class="btn" data-act="cans" data-v="0">Again</button><button class="btn main" data-act="cans" data-v="1">I know it</button></div>` : `<button class="card" data-act="cflip" aria-label="${C.dir === 'ur' ? esc(v.ur) : esc(v.en)}. Turn the card">${front}<span class="hint">Tap to turn</span></button>`}
+   ${run.flip ? `<div class="card">${u}${e}<span class="hint">${esc(SHORT[v.ty] || '')}</span>${usual(v)}</div><div class="two"><button class="btn" data-act="cans" data-v="0">Again</button><button class="btn main" data-act="cans" data-v="1">I know it</button></div>` : `<button class="card" data-act="cflip" aria-label="${C.dir === 'ur' ? esc(v.ur) : esc(v.en)}. Turn the card">${front}<span class="hint">Tap to turn</span></button>`}
    ${run.flip || C.dir === 'ur' ? `<div style="display:grid;justify-items:center;margin-top:14px"><button class="btn small quiet" data-act="say" data-say="${esc(v.ur)}">${ic('say')}Listen</button></div>` : ''}`, 'Flashcards');
   $(run.flip ? '[data-act=cans][data-v="1"]' : '.card', main)?.focus({ preventScroll: true });
 }
@@ -608,7 +611,11 @@ const ACT = {
   say: b => { const box = b.closest('.it,.eg,.read,.dl,.vw'); let t = b.dataset.say; if (!t && box) { const u = $$('.ur', box).filter(e => !e.closest('.who,.n,.sp,small')); t = u.length ? (box.classList.contains('eg') ? u[u.length - 1] : box.classList.contains('en-i') ? $('.av .ur', box) || u[0] : u[0]).textContent : ''; } voice.say(t || '', b.classList.contains('ib') ? b : null); },
   rv: b => reveal(b.closest('.read,.it'), b.getAttribute('aria-expanded') !== 'true'),
   'rv-all': b => { const list = b.closest('.bk-items'), on = b.dataset.on !== '1'; $$('.it', list).forEach(a => reveal(a, on)); b.dataset.on = on ? '1' : ''; b.textContent = on ? 'Hide all answers' : 'Show all answers'; },
-  help: b => { const w = helpFor(b.dataset.t); b.outerHTML = w.length ? `<div class="av chips">${w.map(v => `<span class="chip">${esc(v.en)} <span class="ur" lang="ur" dir="rtl">${ur(v.ur)}</span></span>`).join('')}</div>` : '<p class="av">No matching words in the vocabulary</p>'; },
+  help: b => {
+    const box = b.closest('.it'); let h = $('.hw', box);
+    if (!h) { const w = helpFor(b.dataset.t); h = document.createElement('div'); h.className = 'hw'; h.hidden = true; h.innerHTML = w.length ? w.map(v => `<span class="chip">${esc(v.en)} <span class="ur" lang="ur" dir="rtl">${ur(v.note || v.ur)}</span></span>`).join('') : 'No matching words in the vocabulary'; b.closest('.bs').after(h); }
+    h.hidden = !h.hidden; b.setAttribute('aria-expanded', !h.hidden); b.textContent = h.hidden ? 'Word help' : 'Hide words'; b.removeAttribute('aria-label');
+  },
   wbw: b => wordByWord(b.closest('.it')), 'wbw-p': () => { const w = popFor; closePop(); wordByWord(w.closest('.it,.eg,.read,.dl')); }, 'd-en': b => { b.outerHTML = `<p style="flex-basis:100%">${esc(b.dataset.t)}</p>`; },
   keep: b => { const k = b.dataset.k, i = P.saved.indexOf(k), on = i < 0; on ? P.saved.unshift(k) : P.saved.splice(i, 1); save(); b.setAttribute('aria-pressed', on); $('.i', b).classList.toggle('fill', on); $('span', b).textContent = on ? 'Saved' : 'Save word'; },
   'keep-x': b => { P.saved = P.saved.filter(k => k !== b.dataset.k); save(); bookmarks(); }, bm: toggleMark, 'bm-x': b => { P.marks = P.marks.filter(m => m.at !== +b.dataset.t); save(); bookmarks(); },
