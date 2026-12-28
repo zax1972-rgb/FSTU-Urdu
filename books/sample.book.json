@@ -1,0 +1,463 @@
+{
+ "format": "digital-textbook/1",
+ "id": "sample-urdu",
+ "sample": true,
+ "title": "Greetings and family: a sample",
+ "titleNative": "اردو",
+ "author": "",
+ "edition": "Sample lessons",
+ "publisher": "",
+ "lang": "ur",
+ "dir": "rtl",
+ "rights": "These short sample lessons were written for this website so that you can try it. They are not from any textbook.",
+ "tools": {
+  "2": [
+   "pronoun"
+  ]
+ },
+ "sections": [
+  {
+   "id": "1",
+   "n": "1",
+   "title": "Greeting people",
+   "part": "lessons",
+   "b": [
+    {
+     "t": "head",
+     "k": "rule",
+     "x": "Rule 1"
+    },
+    {
+     "t": "p",
+     "x": "A person who hears ⟦السلام علیکم⟧ answers with ⟦وعلیکم السلام⟧."
+    },
+    {
+     "t": "pairs",
+     "p": [
+      [
+       "السلام علیکم",
+       "Peace be upon you."
+      ],
+      [
+       "وعلیکم السلام",
+       "And peace be upon you."
+      ]
+     ]
+    },
+    {
+     "t": "head",
+     "k": "rule",
+     "x": "Rule 2"
+    },
+    {
+     "t": "pt",
+     "l": "a)",
+     "x": "The word ⟦کیسے⟧ means how. It comes before the verb."
+    },
+    {
+     "t": "pairs",
+     "p": [
+      [
+       "آپ ⟦کیسے⟧ ہیں؟",
+       "⟦How⟧ are you?"
+      ]
+     ]
+    },
+    {
+     "t": "pt",
+     "l": "b)",
+     "x": "The verb changes with the person."
+    },
+    {
+     "t": "grid",
+     "dir": "ltr",
+     "r": [
+      [
+       "Person",
+       "Urdu",
+       "English"
+      ],
+      [
+       "I",
+       "میں ⟦ہوں⟧",
+       "I am"
+      ],
+      [
+       "you",
+       "آپ ⟦ہیں⟧",
+       "you are"
+      ],
+      [
+       "this",
+       "یہ ⟦ہے⟧",
+       "this is"
+      ]
+     ]
+    },
+    {
+     "t": "head",
+     "k": "ex",
+     "x": "Exercise 1"
+    },
+    {
+     "t": "vocab",
+     "v": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Translate the following sentences into English."
+    },
+    {
+     "t": "items",
+     "k": "u",
+     "s": 1,
+     "x": [
+      "آپ کا نام کیا ہے؟",
+      "میرا نام علی ہے۔",
+      "آپ آج کیسے ہیں؟",
+      "میں ٹھیک ہوں، شکریہ۔"
+     ],
+     "a": [
+      "What is your name?",
+      "My name is Ali.",
+      "How are you today?",
+      "I am fine, thank you."
+     ]
+    },
+    {
+     "t": "head",
+     "k": "ex",
+     "x": "Exercise 2"
+    },
+    {
+     "t": "p",
+     "x": "Translate the following sentences into Urdu."
+    },
+    {
+     "t": "items",
+     "k": "e",
+     "s": 1,
+     "x": [
+      "What is this?",
+      "My name is Maryam.",
+      "I am fine."
+     ],
+     "a": [
+      "یہ کیا ہے؟",
+      "میرا نام مریم ہے۔",
+      "میں ٹھیک ہوں۔"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "n": "2",
+   "title": "My family",
+   "part": "lessons",
+   "b": [
+    {
+     "t": "head",
+     "k": "rule",
+     "x": "Rule 1"
+    },
+    {
+     "t": "p",
+     "x": "Say ⟦میرا⟧ before one masculine word and ⟦میری⟧ before a feminine word."
+    },
+    {
+     "t": "pairs",
+     "p": [
+      [
+       "⟦میرا⟧ بھائی",
+       "my brother"
+      ],
+      [
+       "⟦میری⟧ بہن",
+       "my sister"
+      ]
+     ]
+    },
+    {
+     "t": "ed",
+     "x": "It is the gender of the person or thing owned that matters, not the gender of the speaker."
+    },
+    {
+     "t": "head",
+     "k": "ex",
+     "x": "Exercise 1"
+    },
+    {
+     "t": "vocab",
+     "v": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Translate the following sentences into English."
+    },
+    {
+     "t": "items",
+     "k": "u",
+     "s": 1,
+     "x": [
+      "یہ میرا بھائی ہے۔",
+      "یہ میری بہن ہے۔",
+      "یہ میرا گھر ہے۔"
+     ],
+     "a": [
+      "This is my brother.",
+      "This is my sister.",
+      "This is my home."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p1",
+   "n": "1",
+   "title": "میرا گھر",
+   "en": "My home",
+   "part": "practice",
+   "b": [
+    {
+     "t": "head",
+     "k": "note",
+     "x": "Vocab"
+    },
+    {
+     "t": "vocab",
+     "v": [
+      13,
+      14,
+      15
+     ]
+    },
+    {
+     "t": "head",
+     "k": "text",
+     "x": "Text"
+    },
+    {
+     "t": "read",
+     "x": "یہ میرا گھر ہے۔ میرے گھر میں میرے والد، میری والدہ اور میری بہن ہیں۔ میری بہن کا نام مریم ہے۔ ہم سب صبح نماز پڑھتے ہیں، پھر ہم ناشتہ کرتے ہیں۔",
+     "e": "This is my home. In my home are my father, my mother and my sister. My sister’s name is Maryam. We all pray in the morning, then we have breakfast."
+    }
+   ]
+  }
+ ],
+ "vocab": [
+  {
+   "ur": "نام",
+   "en": "name",
+   "ty": "m",
+   "s": "1",
+   "tier": 1
+  },
+  {
+   "ur": "ٹھیک",
+   "en": "fine, well",
+   "ty": "adj",
+   "s": "1",
+   "tier": 1
+  },
+  {
+   "ur": "شکریہ",
+   "en": "thank you",
+   "ty": "m",
+   "s": "1",
+   "tier": 1
+  },
+  {
+   "ur": "کیا",
+   "en": "what",
+   "ty": "ques",
+   "s": "1",
+   "tier": 1
+  },
+  {
+   "ur": "کیسے",
+   "en": "how",
+   "ty": "ques",
+   "s": "1",
+   "tier": 1
+  },
+  {
+   "ur": "آج",
+   "en": "today",
+   "ty": "adv",
+   "s": "1",
+   "tier": 2
+  },
+  {
+   "ur": "بھائی",
+   "en": "brother",
+   "ty": "m",
+   "s": "2",
+   "tier": 1
+  },
+  {
+   "ur": "بہن",
+   "en": "sister",
+   "ty": "f",
+   "s": "2",
+   "tier": 1
+  },
+  {
+   "ur": "والد",
+   "en": "father",
+   "ty": "m",
+   "s": "2",
+   "tier": 1
+  },
+  {
+   "ur": "والدہ",
+   "en": "mother",
+   "ty": "f",
+   "s": "2",
+   "tier": 1
+  },
+  {
+   "ur": "گھر",
+   "en": "home, house",
+   "ty": "m",
+   "s": "2",
+   "tier": 1
+  },
+  {
+   "ur": "دادا",
+   "en": "father’s father",
+   "ty": "m",
+   "s": "2",
+   "tier": 2
+  },
+  {
+   "ur": "دادی",
+   "en": "father’s mother",
+   "ty": "f",
+   "s": "2",
+   "tier": 2
+  },
+  {
+   "ur": "صبح",
+   "en": "morning",
+   "ty": "f",
+   "s": "p1",
+   "tier": 1
+  },
+  {
+   "ur": "نماز",
+   "en": "prayer",
+   "ty": "f",
+   "s": "p1",
+   "tier": 1
+  },
+  {
+   "ur": "ناشتہ",
+   "en": "breakfast",
+   "ty": "m",
+   "s": "p1",
+   "tier": 2
+  }
+ ],
+ "gloss": {
+  "السلام": [
+   "peace",
+   "m"
+  ],
+  "علیکم": [
+   "be upon you",
+   ""
+  ],
+  "وعلیکم": [
+   "and upon you",
+   ""
+  ],
+  "آپ": [
+   "you (respectful)",
+   "pron"
+  ],
+  "ہیں": [
+   "are",
+   "v"
+  ],
+  "ہے": [
+   "is",
+   "v"
+  ],
+  "ہوں": [
+   "am",
+   "v"
+  ],
+  "میں": [
+   "I; in",
+   "pron"
+  ],
+  "میرا": [
+   "my (before a masculine word)",
+   "pron"
+  ],
+  "میری": [
+   "my (before a feminine word)",
+   "pron"
+  ],
+  "میرے": [
+   "my (before several, or before میں, کا …)",
+   "pron"
+  ],
+  "کا": [
+   "of (before a masculine word)",
+   "prep"
+  ],
+  "یہ": [
+   "this",
+   "pron"
+  ],
+  "اور": [
+   "and",
+   "conj"
+  ],
+  "ہم": [
+   "we",
+   "pron"
+  ],
+  "سب": [
+   "all",
+   "adj"
+  ],
+  "پڑھتے": [
+   "read, pray",
+   "v"
+  ],
+  "کرتے": [
+   "do",
+   "v"
+  ],
+  "پھر": [
+   "then",
+   "adv"
+  ],
+  "علی": [
+   "Ali (a name)",
+   ""
+  ],
+  "مریم": [
+   "Maryam (a name)",
+   ""
+  ]
+ }
+}
